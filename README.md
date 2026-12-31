@@ -1,39 +1,65 @@
 # High Ping Compensation
 
+You grapple across a gap, land on the other side and suddenly you're back over the hole. Or you dodge a Grunt, get a few steps away and hear the bite land anyway.
+
+I made this for Deep Rock Galactic players who regularly get **200+ ms** when playing with friends. It can't lower your ping. The idea is to give you a little more room to dodge, land shots and get around the caves when the host is half a world away.
+
 **[Download the beta](https://github.com/seu-later/High-Ping-Compensation/releases)** · [Report a problem](https://github.com/seu-later/High-Ping-Compensation/issues)
 
-Choose the HighPingCompensation Beta ZIP under Assets. The automatic source archives contain this page only.
+Under **Assets**, grab `HighPingCompensation-0.7.1-Beta.zip`. The two downloads labelled *Source code* only contain this page.
 
-Playing with friends overseas? This beta is for the moments when you get pulled back after a grapple, shoot a bug and hit the wall behind it, or take a bite after you've already dodged.
+**0.7.1 is a test build for Windows, Steam build 27475788.** It passed offline checks. I still need multiplayer feedback, especially at 200–400 ms. Back up your save and try a private lobby first. The native mod can crash the game.
 
-It's designed for players at 200+ ms. It can't lower your ping.
+## Who needs to install it?
 
-## When you join a game
+**If you're joining a game**, you can use it even if the host has no mods. It tries to soften small snapbacks, catch Scout grapple pullbacks and give some missed bullets a second check. It also adjusts how enemies, EPC shots, axes, platforms and shields move on your screen. The host still decides whether a shot does damage or a platform sticks.
 
-- Softens small, repeated rubberbanding while moving.
-- Helps with short pullbacks when you release Scout's grappling hook.
-- Gives some missed bullets a second check against where a moving enemy was on your screen.
-- Adjusts how enemies, EPC shots, throwing axes, platforms and shields move on your screen.
+**If you're hosting**, your friends can join without installing anything. This is the setup you want if they're getting bitten after dodging or struggling to pop a charged EPC shot. At 200+ ms the host can give them up to half a second to get clear of certain melee hits, blasts and projectiles. It can also check missed bullets against earlier enemy positions and give Drillers a little more leeway with Thin Containment Field (TCF).
 
-You can use these features when the host has no mods. The host still decides what takes damage and where terrain changes.
+**If you both install it**, you get both sets of features. You can also try Paired Timing together. Leave that off for the first mission.
 
-## When you host
+## Installation
 
-- Gives high-ping players up to half a second to dodge certain melee hits, explosions and projectiles.
-- Can cancel a pending bite if the attacker dies, staggers or freezes in time.
-- Gives players time to get clear of some acid puddles and ground tremors.
-- Checks some missed shots against earlier enemy positions.
-- Gives Drillers a little more room to hit a charged EPC shot with a normal shot when using Thin Containment Field.
+1. Disable older versions of High Ping Compensation or LagAssist, Anti-Lag, High Ping Netcode Fixer, patched `Network.pak` and other mods that change movement or hit registration.
+2. Import the **whole ZIP** into MintCat. Enable **UE4SS Lite** with **DLL** and **JavaScript** support. Keep the **PAK** enabled too. The PAK alone won't run the compensation.
+3. Launch DRG through that MintCat profile and start a mission. You're good to try the defaults. Mod Hub is optional.
 
-Your friends can join without installing anything. If you both install the mod, you can also opt in to sharing shot timing and aim coordinates for more precise bullet checks. This is off by default.
+To uninstall, disable the ZIP and restart DRG. Avoid unloading the DLL mid-mission.
 
-## Before you play
+## What settings should I use?
 
-**Experimental beta for Steam build 27475788 on Windows.** Start in a private lobby. Multiplayer testing is still needed. Some shots may register incorrectly, and you may still see snapbacks. Native mods can crash the game.
+**Start with the defaults.** You don't need to press any keys to turn the mod on. Use the hotkeys or open High Ping Compensation in Mod Hub to make changes.
 
-Import the ZIP in MintCat with UE4SS Lite, DLL and JavaScript support enabled. Leave the PAK enabled too. Mod Hub is optional.
+| Mod Hub setting | Default | Key | What it does |
+| --- | --- | --- | --- |
+| Native Compensation | On | F6 | Toggles the DLL on your machine. Movement and EPC have separate controls. |
+| Movement | Balanced | F8 | Cycles through Balanced, Trusted and Off. Balanced softens small corrections. |
+| Grace Window | Full | F7 | Gives eligible players at 200+ ms up to 500 ms to dodge. Adaptive scales with ping, giving 250 ms at 200 ms. |
+| Bullet Rewind | Full RTT | F5 | The host looks back by the player's ping, up to 500 ms. Try Half RTT if shots seem to land when they shouldn't. |
+| EPC / TCF | On | F9 | Helps the host catch a normal EPC shot crossing a charged one. |
+| Paired Timing | Off | F4 | The host and joining player can opt in to share shot timing and aim coordinates for more precise bullet checks. Experimental. |
+| Report | — | F10 | Saves a status report so you can check what's running. |
 
-Disable older LagAssist versions, Anti-Lag, High Ping Netcode Fixer and other overlapping movement or hit registration mods. Drill Projectile Fix is a separate download.
+If you're still getting pulled back after grappling or dashing, ask your host to try **Trusted** with friends. It relaxes movement checks, so players may disagree about where someone is. Switch back to Balanced if that happens.
 
-If something goes wrong, tell me your ping, your class, what happened and who had the mod installed. For bullet issues, include the weapon and overclock.
+If you try **Paired Timing**, keep Bullet Rewind on Full RTT and have both the host and the joining player press F4 once. Try one change at a time so you can tell what helped.
 
+Settings reset when you restart the game. Custom keybinds saved in Mod Hub carry over.
+
+## What can still go wrong?
+
+Big snapbacks and packet loss can still happen. Some hits may register incorrectly. Grabs, boss attacks and environmental damage don't all get a grace window. If you stay in range, a delayed hit can still land.
+
+TCF assistance needs the mod on the host. For destroying incoming projectiles with drills, you'll still need **Drill Projectile Fix** separately.
+
+## How do I know it's running?
+
+A few seconds into a mission, press **F10**. Open this folder inside your DRG installation.
+
+```text
+FSD/Saved/SaveGames/Mods/LagAssist/
+```
+
+Check that `status.json` and `native.json` both have a recent timestamp and show version `0.7.1`. In `native.json`, look for `"status": "installed"` and `"enabled": true`. If either file is missing or out of date, check the MintCat settings above and restart the game.
+
+If you [report a problem](https://github.com/seu-later/High-Ping-Compensation/issues), tell me your ping, class, who had the mod installed and what happened. For missed shots, include the weapon and overclock. If you can reproduce it with the mod disabled too, that's useful to know.
