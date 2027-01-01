@@ -4,23 +4,22 @@ You grapple across a gap, land on the other side and suddenly you're back over t
 
 I made this for Deep Rock Galactic players who regularly get **200+ ms** when playing with friends. It can't lower your ping. The idea is to give you a little more room to dodge, land shots and get around the caves when the host is half a world away.
 
-**[Download 0.11.0 Beta](https://github.com/seu-later/High-Ping-Compensation/releases/tag/v0.11.0)** · [Report a problem](https://github.com/seu-later/High-Ping-Compensation/issues)
+**[Download 0.13.0 Beta](https://github.com/seu-later/High-Ping-Compensation/releases/tag/v0.13.0)** · [Report a problem](https://github.com/seu-later/High-Ping-Compensation/issues)
 
-Under **Assets**, grab `HighPingCompensation-0.11.0-Beta.zip`. The two downloads labelled *Source code* only contain this page.
+Under **Assets**, grab `HighPingCompensation-0.13.0-Beta.zip`. The two downloads labelled *Source code* only contain this page.
 
-**0.11.0 is a test build for Windows, Steam build 27475788.** It passed offline checks. I still need multiplayer feedback, especially from groups playing at 250–400 ms or higher. Back up your save and try a private lobby first. The native mod can crash the game.
+**0.13.0 is a test build for Windows, Steam build 27475788.** It passed offline checks. I still need multiplayer feedback, especially from groups playing at 250–400 ms or higher. Back up your save and try a private lobby first. The native mod can crash the game.
 
-## What's new in 0.11.0?
+## What's new in 0.13.0?
 
-**Only the host needs this update for the new dodge checks.** Your friends can join with vanilla DRG. Your settings and keys carry over from 0.10.0.
+**Only the host needs the update.** Friends can join with vanilla DRG.
 
-- **Generous Dodges** gives jumps and quick bursts in any direction a chance to count against supported attacks at 200+ ms. The host checks several positions. A launch can look like a dash, so let me know if you get away with one you shouldn't have.
-- **Boss fights** now have extra checks for certain Dreadnought slams, burrow eruptions and Twins stomp waves. Try jumping over a wave or dashing clear of a slam.
-- **Breath and spray** can give you time to get out before the first effect kicks in. At 300+ ms you can also escape from the middle of an acid puddle. Ongoing damage can still get through.
-- **Knockback** can wait for the dodge check even when the game applies it before damage. Staggering, freezing or killing an attacker can stop more pending hits.
-- **Attack reports** in the host's `native.json` show which hits the mod delayed, cancelled or let through.
+- **Late grabs.** If you were already moving when you got caught, a Dash that reaches the host a little late can still get you out. A teammate stunning the grabber can also free you. This only works on supported grabs that just connected.
+- **Status effects.** Dodge a hit and you can avoid the slow, web or shock that came with it. Leaving certain radiation, fungus and hot rock hazards quickly can spare you the first tick.
+- **Boss hits and knockback.** Added checks for Caretaker blasts and electric attacks. If the host checks a launch a little late, it can look back at where you were when the window closed.
+- **Dodging on uneven ping.** A sharp change of direction can count as a dodge. Full Grace also gives you a bit more time when your ping keeps jumping.
 
-If you're playing at 300 to 400 ms, try dodging late, then stand still for the same attack. I'm especially interested in hits that land after you're clear and attacks that miss when you haven't moved.
+This includes the changes since 0.11.0. At 300 ping, try a late Dash and then let the same enemy grab you while standing still. Let me know if you get free both times or if the enemy gets stuck.
 
 ## Who needs to install it?
 
@@ -49,7 +48,7 @@ To uninstall, disable the ZIP and restart DRG. Avoid unloading the DLL mid-missi
 | Grace Window | Full | F7 | Full uses the times below. Adaptive gives a shorter window at most pings and accounts for recent spikes. |
 | Generous Dodges | On | - | Checks for a jump or fast movement during the dodge window. Turn it off to compare with the usual range checks. |
 | Maximum Grace | 750 ms | - | Caps the dodge window for each player. You can lower it to 250 ms in 50 ms steps. |
-| Grab Compensation | On | - | Gives you time to escape supported grabs before they connect. |
+| Grab Compensation | On | - | Gives you time to escape supported grabs before they connect and a short chance to escape just after. |
 | Knockback | On | - | Holds supported launches and knockback so you can dodge them along with the hit. |
 | Boss Compensation | On | - | Adds checks for supported slams, burrow attacks, waves, sprays and ground hazards. |
 | Stingtail Assistance | On | - | Checks for a sidestep before launch on the host and helps with pulls on a modded client. |
@@ -77,11 +76,15 @@ The host uses each player's ping separately. These are the default **Full Grace*
 | 400–499 ms | 600 ms |
 | 500 ms and up | 650 ms at 500 ping, increasing to 750 ms at 700 ping |
 
+These times assume steady ping. Repeated spikes can add up to 100 ms within your Maximum Grace setting.
+
+**Once a grab connects**, the host checks for a late escape for half your ping, up to 250 ms. That's 150 ms at 300 ping or 200 ms at 400 ping. Leave Grab Compensation and Generous Dodges on for the Dash check. Pressing Dash while standing still won't free you.
+
 If hits feel too delayed, the host can try **Adaptive** with F7. You can also lower **Maximum Grace** in Mod Hub. If you used `grace-ms.txt` in 0.9.0, your old cap carries over until you save settings in the new version. Bullet rewind has its own 500 ms limit.
 
 ## What can still go wrong?
 
-Big snapbacks and packet loss can still happen. Some hits may register incorrectly. The mod can't undo a grab once you're attached. Some pulls run on the joining player's machine, and separate knockback effects, scripted boss attacks and environmental hazards can still get through.
+Big snapbacks and packet loss can still happen. Some hits may register incorrectly. Once the short escape window closes, the mod won't break an existing grab. Ongoing burns and effects the host can't match to a hit may still apply. Some pulls run on the joining player's machine, and separate knockback effects, scripted boss attacks and environmental hazards can still get through.
 
 TCF assistance needs the mod on the host. For destroying incoming projectiles with drills, you'll still need **Drill Projectile Fix** separately.
 
@@ -93,8 +96,8 @@ A few seconds into a mission, press **F10**. Open this folder inside your DRG in
 FSD/Saved/SaveGames/Mods/LagAssist/
 ```
 
-Check that `status.json` and `native.json` both have a recent timestamp and show version `0.11.0`. In `native.json`, look for `"status": "installed"` and `"enabled": true`. If either file is missing or out of date, check the MintCat settings above and restart the game.
+Check that `status.json` and `native.json` both have a recent timestamp and show version `0.13.0`. In `native.json`, look for `"status": "installed"` and `"enabled": true`. If either file is missing or out of date, check the MintCat settings above and restart the game.
 
-For missed dodges, check `attacks` in the host's `native.json`. Compare the counts before and after the attack. `held` means the host waited, `escaped` includes interrupts, `replayed` means the game got another chance to apply the hit, and `forwarded` means the damage call went straight through. Some attacks never reach these checks.
+For late grabs, check whether `lateGrabEscape` went up on the host. For missed dodges, check `attacks` in the host's `native.json`. Compare the counts before and after the attack. `held` means the host waited, `escaped` includes interrupts, `replayed` means the game got another chance to apply the hit, and `forwarded` means the damage call went straight through. Some attacks never reach these checks.
 
 If you [report a problem](https://github.com/seu-later/High-Ping-Compensation/issues), tell me your ping, class, who had the mod installed and what happened. For missed shots, include the weapon and overclock. If you can reproduce it with the mod disabled too, that's useful to know.
