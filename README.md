@@ -4,22 +4,23 @@ You grapple across a gap, land on the other side and suddenly you're back over t
 
 I made this for Deep Rock Galactic players who regularly get **200+ ms** when playing with friends. It can't lower your ping. The idea is to give you a little more room to dodge, land shots and get around the caves when the host is half a world away.
 
-**[Download 0.10.0 Beta](https://github.com/seu-later/High-Ping-Compensation/releases/tag/v0.10.0)** · [Report a problem](https://github.com/seu-later/High-Ping-Compensation/issues)
+**[Download 0.11.0 Beta](https://github.com/seu-later/High-Ping-Compensation/releases/tag/v0.11.0)** · [Report a problem](https://github.com/seu-later/High-Ping-Compensation/issues)
 
-Under **Assets**, grab `HighPingCompensation-0.10.0-Beta.zip`. The two downloads labelled *Source code* only contain this page.
+Under **Assets**, grab `HighPingCompensation-0.11.0-Beta.zip`. The two downloads labelled *Source code* only contain this page.
 
-**0.10.0 is a test build for Windows, Steam build 27475788.** It passed offline checks. I still need multiplayer feedback, especially from groups playing at 250–400 ms or higher. Back up your save and try a private lobby first. The native mod can crash the game.
+**0.11.0 is a test build for Windows, Steam build 27475788.** It passed offline checks. I still need multiplayer feedback, especially from groups playing at 250–400 ms or higher. Back up your save and try a private lobby first. The native mod can crash the game.
 
-## What's new in 0.10.0?
+## What's new in 0.11.0?
 
-If you've ever dodged a Stingtail on your screen and still got dragged across the cave, give this one a try.
+**Only the host needs this update for the new dodge checks.** Your friends can join with vanilla DRG. Your settings and keys carry over from 0.10.0.
 
-- **Stingtails.** The host can cancel the launch if you sidestep far enough during the windup. If you also install the mod as a client, you get a second chance at 300+ ms to get clear just after contact.
-- **Boss fights.** The host gives you time to clear supported stomp waves and ground spikes. Staggering, freezing or killing the attacker can also stop some close-range slams. Stay inside the attack and you can still take the hit.
-- **Hits landing all at once.** At 300+ ms, the host can spread out delayed blasts and waves that would otherwise land on the same frame. This doesn't give you extra dodge time.
-- **Mod Hub.** Change the grace limit and toggle grabs, knockback, boss attacks and Stingtail assistance separately. Your settings and keys now survive a restart.
+- **Generous Dodges** gives jumps and quick bursts in any direction a chance to count against supported attacks at 200+ ms. The host checks several positions. A launch can look like a dash, so let me know if you get away with one you shouldn't have.
+- **Boss fights** now have extra checks for certain Dreadnought slams, burrow eruptions and Twins stomp waves. Try jumping over a wave or dashing clear of a slam.
+- **Breath and spray** can give you time to get out before the first effect kicks in. At 300+ ms you can also escape from the middle of an acid puddle. Ongoing damage can still get through.
+- **Knockback** can wait for the dodge check even when the game applies it before damage. Staggering, freezing or killing an attacker can stop more pending hits.
+- **Attack reports** in the host's `native.json` show which hits the mod delayed, cancelled or let through.
 
-**Your friends can still join unmodded.** If you're testing at 300 ms or higher, try sidestepping a Stingtail, then stand still on the next attempt. Let me know if it pulls you after you got clear or misses when you didn't move.
+If you're playing at 300 to 400 ms, try dodging late, then stand still for the same attack. I'm especially interested in hits that land after you're clear and attacks that miss when you haven't moved.
 
 ## Who needs to install it?
 
@@ -46,10 +47,11 @@ To uninstall, disable the ZIP and restart DRG. Avoid unloading the DLL mid-missi
 | Native Compensation | On | F6 | Toggles the DLL on your machine. Movement and EPC have separate controls. |
 | Movement | Balanced | F8 | Cycles through Balanced, Trusted and Off. Balanced softens small corrections. |
 | Grace Window | Full | F7 | Full uses the times below. Adaptive gives a shorter window at most pings and accounts for recent spikes. |
+| Generous Dodges | On | - | Checks for a jump or fast movement during the dodge window. Turn it off to compare with the usual range checks. |
 | Maximum Grace | 750 ms | - | Caps the dodge window for each player. You can lower it to 250 ms in 50 ms steps. |
 | Grab Compensation | On | - | Gives you time to escape supported grabs before they connect. |
 | Knockback | On | - | Holds supported launches and knockback so you can dodge them along with the hit. |
-| Boss Compensation | On | - | Covers supported tremors, waves, ground triggers and slam interruptions. |
+| Boss Compensation | On | - | Adds checks for supported slams, burrow attacks, waves, sprays and ground hazards. |
 | Stingtail Assistance | On | - | Checks for a sidestep before launch on the host and helps with pulls on a modded client. |
 | Bullet Rewind | Full RTT | F5 | The host looks back by the player's ping, up to 500 ms. Try Half RTT if shots seem to land when they shouldn't. |
 | EPC / TCF | On | F9 | Helps the host catch a normal EPC shot crossing a charged one. |
@@ -91,6 +93,8 @@ A few seconds into a mission, press **F10**. Open this folder inside your DRG in
 FSD/Saved/SaveGames/Mods/LagAssist/
 ```
 
-Check that `status.json` and `native.json` both have a recent timestamp and show version `0.10.0`. In `native.json`, look for `"status": "installed"` and `"enabled": true`. If either file is missing or out of date, check the MintCat settings above and restart the game.
+Check that `status.json` and `native.json` both have a recent timestamp and show version `0.11.0`. In `native.json`, look for `"status": "installed"` and `"enabled": true`. If either file is missing or out of date, check the MintCat settings above and restart the game.
+
+For missed dodges, check `attacks` in the host's `native.json`. Compare the counts before and after the attack. `held` means the host waited, `escaped` includes interrupts, `replayed` means the game got another chance to apply the hit, and `forwarded` means the damage call went straight through. Some attacks never reach these checks.
 
 If you [report a problem](https://github.com/seu-later/High-Ping-Compensation/issues), tell me your ping, class, who had the mod installed and what happened. For missed shots, include the weapon and overclock. If you can reproduce it with the mod disabled too, that's useful to know.
