@@ -4,11 +4,21 @@ You grapple across a gap, land on the other side and suddenly you're back over t
 
 I made this for Deep Rock Galactic players who regularly get **200+ ms** when playing with friends. It can't lower your ping. The idea is to give you a little more room to dodge, land shots and get around the caves when the host is half a world away.
 
-**[Download the beta](https://github.com/seu-later/High-Ping-Compensation/releases)** · [Report a problem](https://github.com/seu-later/High-Ping-Compensation/issues)
+**[Download 0.8.0 Beta](https://github.com/seu-later/High-Ping-Compensation/releases/tag/v0.8.0)** · [Report a problem](https://github.com/seu-later/High-Ping-Compensation/issues)
 
-Under **Assets**, grab `HighPingCompensation-0.7.1-Beta.zip`. The two downloads labelled *Source code* only contain this page.
+Under **Assets**, grab `HighPingCompensation-0.8.0-Beta.zip`. The two downloads labelled *Source code* only contain this page.
 
-**0.7.1 is a test build for Windows, Steam build 27475788.** It passed offline checks. I still need multiplayer feedback, especially at 200–400 ms. Back up your save and try a private lobby first. The native mod can crash the game.
+**0.8.0 is a test build for Windows, Steam build 27475788.** It passed offline checks. I still need multiplayer feedback, especially from groups playing at 250–400 ms or higher. Back up your save and try a private lobby first. The native mod can crash the game.
+
+## What's new in 0.8.0?
+
+**If your group plays across continents, try installing it on the host first.** Everyone else can join with vanilla DRG. I'd love to hear how it feels from the other side of the world.
+
+- More melee hits and some Shellback, Trawler and drone collisions now give you time to get clear before damage lands.
+- If the mod predicts you dodged a grab, it briefly blocks the same grab from catching you on an immediate retry.
+- The host can recheck missed shots even if you covered more ground while strafing. Longer moves need three views of the shot to agree on what you hit.
+- At 250+ ms the host can acknowledge movement sooner. Trusted mode also gives a little extra time after ping spikes.
+- The host takes smaller steps when simulating axes, platforms, shields and EPC shots in flight. It also requests earlier updates when you swap weapons, reload, throw something, climb a ledge or use an object.
 
 ## Who needs to install it?
 
@@ -48,7 +58,7 @@ Settings reset when you restart the game. Custom keybinds saved in Mod Hub carry
 
 ## What can still go wrong?
 
-Big snapbacks and packet loss can still happen. Some hits may register incorrectly. Grabs, boss attacks and environmental damage don't all get a grace window. If you stay in range, a delayed hit can still land.
+Big snapbacks and packet loss can still happen. Some hits may register incorrectly. The first grab can still catch you. Knockback can happen immediately, and some boss attacks and environmental hazards have no grace window. If you stay in range, a delayed hit can still land.
 
 TCF assistance needs the mod on the host. For destroying incoming projectiles with drills, you'll still need **Drill Projectile Fix** separately.
 
@@ -60,6 +70,6 @@ A few seconds into a mission, press **F10**. Open this folder inside your DRG in
 FSD/Saved/SaveGames/Mods/LagAssist/
 ```
 
-Check that `status.json` and `native.json` both have a recent timestamp and show version `0.7.1`. In `native.json`, look for `"status": "installed"` and `"enabled": true`. If either file is missing or out of date, check the MintCat settings above and restart the game.
+Check that `status.json` and `native.json` both have a recent timestamp and show version `0.8.0`. In `native.json`, look for `"status": "installed"` and `"enabled": true`. If either file is missing or out of date, check the MintCat settings above and restart the game.
 
 If you [report a problem](https://github.com/seu-later/High-Ping-Compensation/issues), tell me your ping, class, who had the mod installed and what happened. For missed shots, include the weapon and overclock. If you can reproduce it with the mod disabled too, that's useful to know.
